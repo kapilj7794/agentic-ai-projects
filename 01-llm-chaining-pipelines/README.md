@@ -8,7 +8,7 @@ A command-line tool that chains several LLM calls together, where each step's ou
 |---|---|
 | `check` | Confirms the OpenAI API key is configured |
 | `fact` | One-call smoke test using the fast model |
-| `judge` | **Generate → Answer → Evaluate.** One model writes a hard reasoning question and answers it, then a stronger model judges whether the answer is correct (LLM-as-a-judge) |
+| `judge` | **Generate → Answer → Evaluate.** One model writes a hard reasoning question and answers it, then a stronger model solves it independently and returns a one-word verdict (Correct / Incorrect) with a short justification (LLM-as-a-judge) |
 | `opportunity` | **Industry → Pain point → Solution.** Picks a business area, identifies a concrete pain point in it, then designs a multi-agent AI solution with tools, handoffs and human-in-the-loop checkpoints |
 
 ## Model routing
@@ -37,17 +37,28 @@ python pipelines.py opportunity
 
 ```
 === Business area ===
-Customer Support
+Customer service
 
 === Pain point ===
-Handling complex, multi-step issue resolution that spans several systems and teams,
-for example a billing dispute that also needs a refund, account verification and a
-shipment status check...
+One costly manual problem in customer service is handling repetitive refund,
+cancellation, and order-status requests across email, chat, and phone. Agents often
+spend a lot of time reading account histories, verifying policy eligibility,
+collecting missing details, and routing exceptions to the right team...
 
 === Proposed agentic solution ===
-A multi-agent support orchestration system that acts like a digital case team:
-an Intake & Triage agent, specialist agents for billing, refunds and logistics,
-and human approval gates for high-risk actions...
+Here's a practical Agentic AI solution for customer service operations focused on
+refunds, cancellations, and order-status requests.
+...
+Agent 1: Intake & Intent Detection Agent
+Agent 2: Context Retrieval Agent
+Agent 3: Policy & Eligibility Agent
+Agent 4: Transaction Execution Agent
+...
+Require human approval for:
+- large refunds
+- repeat refund behavior
+- fraud flags
+...
 ```
 
 ## Tech

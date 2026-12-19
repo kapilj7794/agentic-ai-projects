@@ -42,15 +42,18 @@ def check_key() -> bool:
 
 
 def run_fact(client: OpenAI) -> None:
-    section("Fun fact", ask(client, FAST_MODEL, "Tell me a fun fact"))
+    section(
+        "Fun fact",
+        ask(client, FAST_MODEL, "Share one surprising, little-known fact in a single sentence."),
+    )
 
 
 def run_judge(client: OpenAI) -> None:
     question = ask(
         client,
         REASONING_MODEL,
-        "Please propose a hard, challenging question to assess someone's IQ. "
-        "Respond only with the question.",
+        "Write one difficult reasoning puzzle of the kind used in intelligence tests. "
+        "Output the puzzle itself and nothing else: no answer, hints or commentary.",
     )
     section(f"Question ({REASONING_MODEL})", question)
 
@@ -60,9 +63,11 @@ def run_judge(client: OpenAI) -> None:
     verdict = ask(
         client,
         JUDGE_MODEL,
-        f"Here is a question:\n{question}\n\n"
-        f"And here is a possible answer that might be correct or incorrect:\n{answer}\n\n"
-        "Please evaluate if the answer is correct or incorrect.",
+        "You are grading a solution to a reasoning puzzle.\n\n"
+        f"Puzzle:\n{question}\n\n"
+        f"Submitted solution:\n{answer}\n\n"
+        "Work out the puzzle yourself, then compare. Begin your reply with exactly one word, "
+        "Correct or Incorrect, followed by a short justification.",
     )
     section(f"Verdict ({JUDGE_MODEL})", verdict)
 
@@ -71,16 +76,16 @@ def run_opportunity(client: OpenAI) -> None:
     industry = ask(
         client,
         REASONING_MODEL,
-        "Pick one business area that might be worth exploring for an Agentic AI "
-        "opportunity. Respond with only the name of the business area.",
+        "Name one industry where autonomous AI agents could create significant value today. "
+        "Reply with the industry name only.",
     )
     section("Business area", industry)
 
     pain_point = ask(
         client,
         REASONING_MODEL,
-        f"Describe one specific, challenging pain point in the {industry} industry "
-        "that might be ripe for an Agentic AI solution. Be concrete, in 3-5 sentences.",
+        f"In the {industry} industry, describe one concrete, costly problem that still takes "
+        "a lot of manual work and that a team of AI agents could take over. Use 3-5 sentences.",
     )
     section("Pain point", pain_point)
 
