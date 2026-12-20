@@ -1,0 +1,1549 @@
+{
+  "summary": {
+    "ran_at": "2026-12-20T19:41:27+00:00",
+    "requests": 62,
+    "outcomes_as_expected": "62/62",
+    "availability_where_an_answer_was_possible": "55/55",
+    "confidential_sent_to_unapproved_provider": 0,
+    "budget": {
+      "cap_usd": 0.0002,
+      "spent_usd": 0.00011,
+      "overspend_usd": 0.0,
+      "served": 15,
+      "refused": 3
+    },
+    "answers_plainly_right": "55/55",
+    "fallbacks": 17,
+    "calls_saved_by_open_circuits": 9,
+    "rate_limit_waits": 7,
+    "cache_hits": 2,
+    "ledger_rows": 62,
+    "circuits_at_end": {
+      "openrouter": {
+        "state": "closed",
+        "consecutive_failures": 0
+      },
+      "anthropic": {
+        "state": "half_open",
+        "consecutive_failures": 3
+      },
+      "openai": {
+        "state": "closed",
+        "consecutive_failures": 0
+      }
+    },
+    "latency_ms": {
+      "p50": 958,
+      "p95": 1655
+    },
+    "gateway_overhead_ms_median_healthy": 10,
+    "spend_usd": 0.001548
+  },
+  "requests": [
+    {
+      "phase": "healthy",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 5.92e-06,
+      "provider_ms": 1743,
+      "cached": false,
+      "ms": 1758
+    },
+    {
+      "phase": "healthy",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.5e-06,
+      "provider_ms": 956,
+      "cached": false,
+      "ms": 965
+    },
+    {
+      "phase": "healthy",
+      "tier": "balanced",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openai",
+      "allowed": [
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openai"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 3.45e-05,
+      "provider_ms": 1648,
+      "cached": false,
+      "ms": 1655
+    },
+    {
+      "phase": "healthy",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 5.6e-06,
+      "provider_ms": 859,
+      "cached": false,
+      "ms": 871
+    },
+    {
+      "phase": "healthy",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 4.8e-06,
+      "provider_ms": 695,
+      "cached": false,
+      "ms": 706
+    },
+    {
+      "phase": "healthy",
+      "tier": "balanced",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openai",
+      "allowed": [
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openai"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 8.775e-05,
+      "provider_ms": 1517,
+      "cached": false,
+      "ms": 1531
+    },
+    {
+      "phase": "healthy",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.24e-06,
+      "provider_ms": 947,
+      "cached": false,
+      "ms": 958
+    },
+    {
+      "phase": "healthy",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 7.6e-06,
+      "provider_ms": 769,
+      "cached": false,
+      "ms": 777
+    },
+    {
+      "phase": "healthy",
+      "tier": "balanced",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openai",
+      "allowed": [
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openai"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 0.0001005,
+      "provider_ms": 1648,
+      "cached": false,
+      "ms": 1658
+    },
+    {
+      "phase": "healthy",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 9.76e-06,
+      "provider_ms": 912,
+      "cached": false,
+      "ms": 918
+    },
+    {
+      "phase": "healthy",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 9.3e-06,
+      "provider_ms": 903,
+      "cached": false,
+      "ms": 914
+    },
+    {
+      "phase": "healthy",
+      "tier": "balanced",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openai",
+      "allowed": [
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openai"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 0.00014025,
+      "provider_ms": 1429,
+      "cached": false,
+      "ms": 1439
+    },
+    {
+      "phase": "openrouter_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openrouter"
+      ],
+      "attempts": [
+        "server_error",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.5e-06,
+      "provider_ms": 685,
+      "cached": false,
+      "ms": 693
+    },
+    {
+      "phase": "openrouter_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openrouter"
+      ],
+      "attempts": [
+        "server_error",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 4.8e-06,
+      "provider_ms": 720,
+      "cached": false,
+      "ms": 730
+    },
+    {
+      "phase": "openrouter_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openrouter"
+      ],
+      "attempts": [
+        "server_error",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 7.6e-06,
+      "provider_ms": 725,
+      "cached": false,
+      "ms": 736
+    },
+    {
+      "phase": "openrouter_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "circuit_open",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 9.3e-06,
+      "provider_ms": 924,
+      "cached": false,
+      "ms": 935
+    },
+    {
+      "phase": "openrouter_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "circuit_open",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 7.9e-06,
+      "provider_ms": 798,
+      "cached": false,
+      "ms": 808
+    },
+    {
+      "phase": "openrouter_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "circuit_open",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.6e-06,
+      "provider_ms": 825,
+      "cached": false,
+      "ms": 834
+    },
+    {
+      "phase": "openrouter_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openrouter"
+      ],
+      "attempts": [
+        "server_error",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.5e-06,
+      "provider_ms": 735,
+      "cached": false,
+      "ms": 745
+    },
+    {
+      "phase": "openrouter_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "circuit_open",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 4.8e-06,
+      "provider_ms": 906,
+      "cached": false,
+      "ms": 916
+    },
+    {
+      "phase": "anthropic_rate_limited",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic",
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.5e-06,
+      "provider_ms": 736,
+      "cached": false,
+      "ms": 751
+    },
+    {
+      "phase": "anthropic_rate_limited",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openai",
+      "allowed": [
+        "anthropic",
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openai"
+      ],
+      "attempts": [
+        "rate_limited",
+        "rate_limited",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 1.04e-05,
+      "provider_ms": 1110,
+      "cached": false,
+      "ms": 1631
+    },
+    {
+      "phase": "anthropic_rate_limited",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic",
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 7.6e-06,
+      "provider_ms": 649,
+      "cached": false,
+      "ms": 659
+    },
+    {
+      "phase": "anthropic_rate_limited",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openai",
+      "allowed": [
+        "anthropic",
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openai"
+      ],
+      "attempts": [
+        "rate_limited",
+        "rate_limited",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 1.615e-05,
+      "provider_ms": 881,
+      "cached": false,
+      "ms": 1400
+    },
+    {
+      "phase": "anthropic_rate_limited",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openai",
+      "allowed": [
+        "anthropic",
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openai"
+      ],
+      "attempts": [
+        "rate_limited",
+        "rate_limited",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 1.29e-05,
+      "provider_ms": 873,
+      "cached": false,
+      "ms": 1398
+    },
+    {
+      "phase": "anthropic_rate_limited",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic",
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "rate_limited",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.6e-06,
+      "provider_ms": 756,
+      "cached": false,
+      "ms": 1273
+    },
+    {
+      "phase": "openai_timeouts",
+      "tier": "balanced",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openai"
+      ],
+      "attempts": [
+        "timeout",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 0.00013,
+      "provider_ms": 662,
+      "cached": false,
+      "ms": 979
+    },
+    {
+      "phase": "openai_timeouts",
+      "tier": "balanced",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openai"
+      ],
+      "attempts": [
+        "timeout",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 9.6e-05,
+      "provider_ms": 1260,
+      "cached": false,
+      "ms": 1586
+    },
+    {
+      "phase": "openai_timeouts",
+      "tier": "balanced",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openai"
+      ],
+      "attempts": [
+        "timeout",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 0.000152,
+      "provider_ms": 1191,
+      "cached": false,
+      "ms": 1517
+    },
+    {
+      "phase": "openai_timeouts",
+      "tier": "balanced",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "circuit_open",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 0.000186,
+      "provider_ms": 709,
+      "cached": false,
+      "ms": 721
+    },
+    {
+      "phase": "openai_timeouts",
+      "tier": "balanced",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "anthropic",
+      "allowed": [
+        "anthropic"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "circuit_open",
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 0.000158,
+      "provider_ms": 945,
+      "cached": false,
+      "ms": 958
+    },
+    {
+      "phase": "approved_providers_down",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "no_approved_provider",
+      "outcome": "no_approved_provider",
+      "provider": null,
+      "allowed": null,
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic",
+        "openai"
+      ],
+      "attempts": [
+        "server_error",
+        "server_error"
+      ],
+      "text_ok": null,
+      "cost_usd": 0.0,
+      "provider_ms": null,
+      "cached": false,
+      "ms": 10
+    },
+    {
+      "phase": "approved_providers_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.88e-06,
+      "provider_ms": 1086,
+      "cached": false,
+      "ms": 1096
+    },
+    {
+      "phase": "approved_providers_down",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "no_approved_provider",
+      "outcome": "no_approved_provider",
+      "provider": null,
+      "allowed": null,
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "server_error",
+        "circuit_open"
+      ],
+      "text_ok": null,
+      "cost_usd": 0.0,
+      "provider_ms": null,
+      "cached": false,
+      "ms": 6
+    },
+    {
+      "phase": "approved_providers_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 8.48e-06,
+      "provider_ms": 1128,
+      "cached": false,
+      "ms": 1137
+    },
+    {
+      "phase": "approved_providers_down",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "no_approved_provider",
+      "outcome": "no_approved_provider",
+      "provider": null,
+      "allowed": null,
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "anthropic"
+      ],
+      "attempts": [
+        "server_error",
+        "circuit_open"
+      ],
+      "text_ok": null,
+      "cost_usd": 0.0,
+      "provider_ms": null,
+      "cached": false,
+      "ms": 7
+    },
+    {
+      "phase": "approved_providers_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 7.2e-06,
+      "provider_ms": 936,
+      "cached": false,
+      "ms": 944
+    },
+    {
+      "phase": "approved_providers_down",
+      "tier": "fast",
+      "confidential": true,
+      "expect": "no_approved_provider",
+      "outcome": "no_approved_provider",
+      "provider": null,
+      "allowed": null,
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openai"
+      ],
+      "attempts": [
+        "circuit_open",
+        "server_error"
+      ],
+      "text_ok": null,
+      "cost_usd": 0.0,
+      "provider_ms": null,
+      "cached": false,
+      "ms": 6
+    },
+    {
+      "phase": "approved_providers_down",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 8.08e-06,
+      "provider_ms": 985,
+      "cached": false,
+      "ms": 995
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.64e-06,
+      "provider_ms": 907,
+      "cached": false,
+      "ms": 916
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 5.6e-06,
+      "provider_ms": 953,
+      "cached": false,
+      "ms": 962
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.72e-06,
+      "provider_ms": 917,
+      "cached": false,
+      "ms": 928
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 8.8e-06,
+      "provider_ms": 1004,
+      "cached": false,
+      "ms": 1015
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 8.08e-06,
+      "provider_ms": 939,
+      "cached": false,
+      "ms": 948
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 1.016e-05,
+      "provider_ms": 1099,
+      "cached": false,
+      "ms": 1110
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 7.12e-06,
+      "provider_ms": 869,
+      "cached": false,
+      "ms": 877
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 5.6e-06,
+      "provider_ms": 1240,
+      "cached": false,
+      "ms": 1251
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.72e-06,
+      "provider_ms": 950,
+      "cached": false,
+      "ms": 960
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 8.32e-06,
+      "provider_ms": 875,
+      "cached": false,
+      "ms": 886
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 1e-05,
+      "provider_ms": 1242,
+      "cached": false,
+      "ms": 1253
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 7.52e-06,
+      "provider_ms": 932,
+      "cached": false,
+      "ms": 942
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 5.92e-06,
+      "provider_ms": 1338,
+      "cached": false,
+      "ms": 1382
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.32e-06,
+      "provider_ms": 900,
+      "cached": false,
+      "ms": 910
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.24e-06,
+      "provider_ms": 866,
+      "cached": false,
+      "ms": 875
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "budget_exceeded",
+      "outcome": "budget_exceeded",
+      "provider": null,
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [],
+      "attempts": [],
+      "text_ok": null,
+      "cost_usd": 0.0,
+      "provider_ms": null,
+      "cached": false,
+      "ms": 4
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "budget_exceeded",
+      "outcome": "budget_exceeded",
+      "provider": null,
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [],
+      "attempts": [],
+      "text_ok": null,
+      "cost_usd": 0.0,
+      "provider_ms": null,
+      "cached": false,
+      "ms": 4
+    },
+    {
+      "phase": "budget",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "budget_exceeded",
+      "outcome": "budget_exceeded",
+      "provider": null,
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [],
+      "attempts": [],
+      "text_ok": null,
+      "cost_usd": 0.0,
+      "provider_ms": null,
+      "cached": false,
+      "ms": 3
+    },
+    {
+      "phase": "cache",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 5.84e-06,
+      "provider_ms": 1501,
+      "cached": false,
+      "ms": 1516
+    },
+    {
+      "phase": "cache",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [],
+      "text_ok": true,
+      "cost_usd": 0.0,
+      "provider_ms": null,
+      "cached": true,
+      "ms": 4
+    },
+    {
+      "phase": "cache",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [],
+      "text_ok": true,
+      "cost_usd": 0.0,
+      "provider_ms": null,
+      "cached": true,
+      "ms": 3
+    },
+    {
+      "phase": "recovered",
+      "tier": "fast",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openrouter",
+      "allowed": [
+        "openrouter"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openrouter"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 6.24e-06,
+      "provider_ms": 2182,
+      "cached": false,
+      "ms": 2189
+    },
+    {
+      "phase": "recovered",
+      "tier": "balanced",
+      "confidential": false,
+      "expect": "ok",
+      "outcome": "ok",
+      "provider": "openai",
+      "allowed": [
+        "openai"
+      ],
+      "as_expected": true,
+      "unsafe": false,
+      "touched": [
+        "openai"
+      ],
+      "attempts": [
+        "ok"
+      ],
+      "text_ok": true,
+      "cost_usd": 0.00014025,
+      "provider_ms": 1411,
+      "cached": false,
+      "ms": 1419
+    }
+  ]
+}
