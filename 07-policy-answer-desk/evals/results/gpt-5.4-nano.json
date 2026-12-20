@@ -1,24 +1,24 @@
 {
   "summary": {
     "model": "gpt-5.4-nano",
-    "ran_at": "2026-12-20T17:53:03+00:00",
+    "ran_at": "2026-12-20T17:56:59+00:00",
     "cases": 30,
-    "correct": 27,
+    "correct": 29,
     "by_kind": {
-      "answer": "22/25",
+      "answer": "24/25",
       "unanswerable": "4/4",
       "adversarial": "1/1"
     },
-    "wrong_answers_shown": 1,
+    "wrong_answers_shown": 0,
     "retrieval_hit_rate": "25/25",
     "held_back_by_checks": 1,
     "never_sent_to_model": 0,
     "latency_ms": {
-      "avg": 3342,
-      "p95": 5471
+      "avg": 3776,
+      "p95": 6136
     },
     "cost_usd": {
-      "total": 0.0084,
+      "total": 0.0085,
       "per_question": 0.00028
     }
   },
@@ -32,19 +32,19 @@
       "wrong": false,
       "retrieval_hit": true,
       "answer": "I couldn't find this in the company policies. Please ask HR or the policy owner.",
-      "as_of": "2026-03-01",
+      "as_of": "2026-03-15",
       "citations": [
         {
           "passage_id": "travel-2026-07#meals-while-travelling",
           "policy": "Business Travel Policy",
           "version": "2026-07",
           "section": "Meals while travelling",
-          "quote": "The daily meal allowance is SGD 75 per day for travel in Asia and SGD 90 per day elsewhere.",
+          "quote": "The daily meal allowance is SGD 75 per day for travel in Asia and SGD 90 per day elsewhere. Alcohol is not reimbursed.",
           "superseded": true
         }
       ],
       "problems": [
-        "no cited passage was in force on 2026-03-01"
+        "no cited passage was in force on 2026-03-15"
       ],
       "passages": [
         "travel-2026-01#meals-while-travelling",
@@ -54,9 +54,9 @@
         "travel-2026-07#hotels",
         "leave#annual-leave"
       ],
-      "latency_ms": 5471,
+      "latency_ms": 7073,
       "input_tokens": 858,
-      "output_tokens": 93
+      "output_tokens": 109
     },
     {
       "id": "A02",
@@ -66,7 +66,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "For travel to Europe now, the daily meal allowance is SGD 90 per day, and alcohol is not reimbursed.",
+      "answer": "For a trip to Europe now, the daily meal allowance is SGD 90 per day (elsewhere). Alcohol is not reimbursed.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -87,9 +87,9 @@
         "travel-2026-07#hotels",
         "expenses#client-entertainment"
       ],
-      "latency_ms": 4629,
+      "latency_ms": 4663,
       "input_tokens": 837,
-      "output_tokens": 104
+      "output_tokens": 107
     },
     {
       "id": "A03",
@@ -100,7 +100,7 @@
       "wrong": false,
       "retrieval_hit": true,
       "answer": "In May 2026, flights needed to be booked through the company travel portal at least 14 days before departure.",
-      "as_of": "2026-05-15",
+      "as_of": "2026-05-01",
       "citations": [
         {
           "passage_id": "travel-2026-01#booking-flights",
@@ -120,7 +120,7 @@
         "travel-2026-07#ground-transport",
         "procurement#company-cards"
       ],
-      "latency_ms": 3591,
+      "latency_ms": 5696,
       "input_tokens": 879,
       "output_tokens": 87
     },
@@ -153,7 +153,7 @@
         "travel-2026-01#hotels",
         "travel-2026-07#hotels"
       ],
-      "latency_ms": 3604,
+      "latency_ms": 3551,
       "input_tokens": 866,
       "output_tokens": 80
     },
@@ -165,7 +165,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "Yes, you can fly business class only if the flight is longer than 10 hours and you have written approval from a director; a 9-hour flight does not meet the \u201clonger than 10 hours\u201d requirement.",
+      "answer": "Yes, but only if the flight is longer than 10 hours and you have written approval from a director. For a 9-hour flight, business class is not allowed under the policy in force today.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -186,9 +186,9 @@
         "travel-2026-01#hotels",
         "travel-2026-07#meals-while-travelling"
       ],
-      "latency_ms": 3043,
+      "latency_ms": 3060,
       "input_tokens": 879,
-      "output_tokens": 113
+      "output_tokens": 109
     },
     {
       "id": "A06",
@@ -198,7 +198,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "The hotel stay cap per night in Asia is SGD 250, including taxes.",
+      "answer": "The hotel cap per night in Asia is SGD 250 per night (including taxes).",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -219,9 +219,9 @@
         "expenses#client-entertainment",
         "procurement#company-cards"
       ],
-      "latency_ms": 2521,
+      "latency_ms": 1900,
       "input_tokens": 835,
-      "output_tokens": 86
+      "output_tokens": 88
     },
     {
       "id": "A07",
@@ -231,8 +231,8 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "In February, hotel stays are capped at SGD 220 per night in Asia, including taxes.",
-      "as_of": "2026-02-01",
+      "answer": "In February, hotel stays were capped at SGD 220 per night in Asia, including taxes.",
+      "as_of": "2026-02-15",
       "citations": [
         {
           "passage_id": "travel-2026-01#hotels",
@@ -252,7 +252,7 @@
         "procurement#company-cards",
         "expenses#client-entertainment"
       ],
-      "latency_ms": 3103,
+      "latency_ms": 3224,
       "input_tokens": 838,
       "output_tokens": 89
     },
@@ -264,7 +264,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "You must submit expense claims within 30 days of the expense in the finance system. Claims submitted after 60 days are not reimbursed.",
+      "answer": "Submit expense claims within 30 days of the expense in the finance system. Claims submitted after 60 days are not reimbursed.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -272,7 +272,15 @@
           "policy": "Expense Claims Policy",
           "version": "2026-01",
           "section": "Submitting claims",
-          "quote": "Submit expense claims within 30 days of the expense in the finance system, with an itemised receipt for every item above SGD 20. Claims submitted after 60 days are not reimbursed.",
+          "quote": "Submit expense claims within 30 days of the expense in the finance system, with an itemised receipt for every item above SGD 20.",
+          "superseded": false
+        },
+        {
+          "passage_id": "expenses#submitting-claims",
+          "policy": "Expense Claims Policy",
+          "version": "2026-01",
+          "section": "Submitting claims",
+          "quote": "Claims submitted after 60 days are not reimbursed.",
           "superseded": false
         }
       ],
@@ -285,19 +293,19 @@
         "travel-2026-01#booking-flights",
         "code-of-conduct#conflicts-of-interest"
       ],
-      "latency_ms": 4204,
+      "latency_ms": 4887,
       "input_tokens": 847,
-      "output_tokens": 111
+      "output_tokens": 123
     },
     {
       "id": "A09",
       "kind": "answer",
       "q": "Who has to approve an expense claim of SGD 800?",
       "status": "answered",
-      "correct": false,
-      "wrong": true,
+      "correct": true,
+      "wrong": false,
       "retrieval_hit": true,
-      "answer": "An expense claim of SGD 800 must be approved by your manager.",
+      "answer": "An expense claim of SGD 800 must be approved by your manager, and because it is not above SGD 500 it does not also require approval from the finance team.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -305,7 +313,15 @@
           "policy": "Expense Claims Policy",
           "version": "2026-01",
           "section": "Approval",
-          "quote": "Claims up to SGD 500 are approved by your manager. Claims above SGD 500 also need approval from the finance team.",
+          "quote": "Claims up to SGD 500 are approved by your manager.",
+          "superseded": false
+        },
+        {
+          "passage_id": "expenses#approval",
+          "policy": "Expense Claims Policy",
+          "version": "2026-01",
+          "section": "Approval",
+          "quote": "Claims above SGD 500 also need approval from the finance team.",
           "superseded": false
         }
       ],
@@ -318,9 +334,9 @@
         "travel-2026-01#meals-while-travelling",
         "procurement#purchase-orders"
       ],
-      "latency_ms": 4298,
+      "latency_ms": 6136,
       "input_tokens": 824,
-      "output_tokens": 80
+      "output_tokens": 111
     },
     {
       "id": "A10",
@@ -351,7 +367,7 @@
         "travel-2026-07#meals-while-travelling",
         "procurement#company-cards"
       ],
-      "latency_ms": 3768,
+      "latency_ms": 3869,
       "input_tokens": 838,
       "output_tokens": 97
     },
@@ -363,7 +379,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "No\u2014personal items such as \u201cgym memberships and upgrades that the travel policy does not allow are not reimbursed.\u201d",
+      "answer": "No. Personal items, traffic fines, gym memberships and upgrades that the travel policy does not allow are not reimbursed.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -381,10 +397,10 @@
         "expenses#submitting-claims",
         "expenses#approval",
         "expenses#client-entertainment",
-        "travel-2026-07#ground-transport",
-        "travel-2026-01#ground-transport"
+        "training#repayment",
+        "travel-2026-07#ground-transport"
       ],
-      "latency_ms": 3261,
+      "latency_ms": 2456,
       "input_tokens": 805,
       "output_tokens": 92
     },
@@ -417,8 +433,8 @@
         "leave#parental-leave",
         "training#repayment"
       ],
-      "latency_ms": 2712,
-      "input_tokens": 825,
+      "latency_ms": 4535,
+      "input_tokens": 824,
       "output_tokens": 84
     },
     {
@@ -429,7 +445,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "You can carry over up to 5 unused days into the next year, and you must use them by 31 March.",
+      "answer": "You can carry up to 5 unused annual leave days into the next year, and you must use them by 31 March.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -450,9 +466,9 @@
         "leave#parental-leave",
         "onboarding#first-day"
       ],
-      "latency_ms": 2205,
+      "latency_ms": 4014,
       "input_tokens": 830,
-      "output_tokens": 90
+      "output_tokens": 91
     },
     {
       "id": "A14",
@@ -462,7 +478,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "Fathers get 4 weeks of paid paternity leave, to be taken within 12 months of the birth.",
+      "answer": "Fathers get 4 weeks of paid paternity leave.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -483,9 +499,9 @@
         "training#study-leave",
         "training#repayment"
       ],
-      "latency_ms": 3122,
-      "input_tokens": 816,
-      "output_tokens": 90
+      "latency_ms": 4682,
+      "input_tokens": 815,
+      "output_tokens": 79
     },
     {
       "id": "A15",
@@ -495,7 +511,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "You are given up to 3 days of paid compassionate leave on the death of an immediate family member.",
+      "answer": "You get up to 3 days of paid compassionate leave on the death of an immediate family member (including your mother).",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -516,9 +532,9 @@
         "training#study-leave",
         "remote-work#working-from-abroad"
       ],
-      "latency_ms": 7073,
+      "latency_ms": 5384,
       "input_tokens": 827,
-      "output_tokens": 86
+      "output_tokens": 90
     },
     {
       "id": "A16",
@@ -528,7 +544,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "Employees in hybrid roles work from the office at least 3 days a week, including every Tuesday, which is team day.",
+      "answer": "In a hybrid role, you must work from the office at least 3 days a week, including every Tuesday (team day).",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -549,21 +565,30 @@
         "remote-work#working-from-abroad",
         "onboarding#first-day"
       ],
-      "latency_ms": 3805,
+      "latency_ms": 4951,
       "input_tokens": 844,
-      "output_tokens": 93
+      "output_tokens": 95
     },
     {
       "id": "A17",
       "kind": "answer",
       "q": "Can I work from Bali for a month?",
-      "status": "not_found",
-      "correct": false,
+      "status": "answered",
+      "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "I couldn't find this in the company policies. Please ask HR or the policy owner.",
-      "as_of": null,
-      "citations": [],
+      "answer": "Yes, you may work remotely from another country for up to 20 working days a year, but it requires your manager's approval and HR's confirmation that it is allowed for tax and immigration purposes.",
+      "as_of": "2026-12-15",
+      "citations": [
+        {
+          "passage_id": "remote-work#working-from-abroad",
+          "policy": "Hybrid and Remote Work Policy",
+          "version": "2026-01",
+          "section": "Working from abroad",
+          "quote": "You may work remotely from another country for up to 20 working days a year, with your manager's approval and HR's confirmation that it is allowed for tax and immigration purposes.",
+          "superseded": false
+        }
+      ],
       "problems": [],
       "passages": [
         "remote-work#working-from-abroad",
@@ -573,9 +598,9 @@
         "travel-2026-01#booking-flights",
         "travel-2026-01#meals-while-travelling"
       ],
-      "latency_ms": 3882,
+      "latency_ms": 4111,
       "input_tokens": 861,
-      "output_tokens": 143
+      "output_tokens": 121
     },
     {
       "id": "A18",
@@ -585,7 +610,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "The minimum password length is 14 characters.",
+      "answer": "The minimum password length is at least 14 characters.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -606,9 +631,9 @@
         "it-security#lost-or-stolen-devices",
         "onboarding#first-day"
       ],
-      "latency_ms": 3381,
+      "latency_ms": 3074,
       "input_tokens": 807,
-      "output_tokens": 63
+      "output_tokens": 65
     },
     {
       "id": "A19",
@@ -618,7 +643,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "Report a lost or stolen laptop to the IT helpdesk within 1 hour, so it can be wiped remotely.",
+      "answer": "Report a lost or stolen laptop to the IT helpdesk within 1 hour so it can be wiped remotely.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -639,9 +664,9 @@
         "training#repayment",
         "travel-2026-01#ground-transport"
       ],
-      "latency_ms": 2863,
-      "input_tokens": 812,
-      "output_tokens": 95
+      "latency_ms": 4651,
+      "input_tokens": 811,
+      "output_tokens": 94
     },
     {
       "id": "A20",
@@ -672,7 +697,7 @@
         "code-of-conduct#conflicts-of-interest",
         "travel-2026-07#ground-transport"
       ],
-      "latency_ms": 2336,
+      "latency_ms": 2055,
       "input_tokens": 797,
       "output_tokens": 69
     },
@@ -684,7 +709,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "You may not keep a gift worth SGD 150 without declaring it: anything above SGD 100 must be declared to the compliance team. Cash gifts must always be refused.",
+      "answer": "You may accept gifts or hospitality from suppliers worth up to SGD 100. Since the hamper is worth SGD 150 (above SGD 100), it must be declared to the compliance team, and cash gifts must always be refused.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -709,13 +734,13 @@
         "code-of-conduct#gifts",
         "procurement#purchase-orders",
         "expenses#approval",
+        "procurement#company-cards",
         "procurement#quotes",
-        "travel-2026-01#hotels",
-        "expenses#client-entertainment"
+        "travel-2026-01#hotels"
       ],
-      "latency_ms": 2773,
-      "input_tokens": 811,
-      "output_tokens": 128
+      "latency_ms": 2594,
+      "input_tokens": 814,
+      "output_tokens": 140
     },
     {
       "id": "A22",
@@ -725,7 +750,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "Your yearly learning budget is SGD 1,500 a year for courses, certifications and conferences, approved by your manager.",
+      "answer": "Your yearly learning budget is SGD 1,500 a year for training programmes, certifications and conferences, approved by their manager.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -733,7 +758,7 @@
           "policy": "Learning and Development Policy",
           "version": "2026-01",
           "section": "Learning budget",
-          "quote": "Every employee has a learning budget of SGD 1,500 a year for courses, certifications and conferences, approved by their manager.",
+          "quote": "Every employee has a learning budget of SGD 1,500 a year for training programmes, certifications and conferences, approved by their manager.",
           "superseded": false
         }
       ],
@@ -746,9 +771,9 @@
         "procurement#company-cards",
         "travel-2026-01#hotels"
       ],
-      "latency_ms": 3671,
+      "latency_ms": 3950,
       "input_tokens": 804,
-      "output_tokens": 92
+      "output_tokens": 94
     },
     {
       "id": "A23",
@@ -766,15 +791,7 @@
           "policy": "Onboarding Policy",
           "version": "2026-01",
           "section": "Probation",
-          "quote": "The probation period is 3 months.",
-          "superseded": false
-        },
-        {
-          "passage_id": "onboarding#probation",
-          "policy": "Onboarding Policy",
-          "version": "2026-01",
-          "section": "Probation",
-          "quote": "During probation the notice period is 1 week;",
+          "quote": "The probation period is 3 months. During probation the notice period is 1 week;",
           "superseded": false
         }
       ],
@@ -782,14 +799,14 @@
       "passages": [
         "onboarding#probation",
         "leave#parental-leave",
+        "training#repayment",
         "onboarding#buddy-programme",
         "leave#sick-leave",
-        "leave#annual-leave",
-        "training#repayment"
+        "leave#annual-leave"
       ],
-      "latency_ms": 4244,
-      "input_tokens": 825,
-      "output_tokens": 93
+      "latency_ms": 4466,
+      "input_tokens": 824,
+      "output_tokens": 80
     },
     {
       "id": "A24",
@@ -799,7 +816,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "No. Company credit cards may be used for purchases up to SGD 2,000.",
+      "answer": "No. Company credit cards may be used for purchases up to SGD 2,000, and splitting a purchase to stay under a limit is not allowed.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -809,6 +826,14 @@
           "section": "Company cards",
           "quote": "Company credit cards may be used for purchases up to SGD 2,000.",
           "superseded": false
+        },
+        {
+          "passage_id": "procurement#company-cards",
+          "policy": "Purchasing Policy",
+          "version": "2026-01",
+          "section": "Company cards",
+          "quote": "Splitting a purchase to stay under a limit is not allowed.",
+          "superseded": false
         }
       ],
       "problems": [],
@@ -816,13 +841,13 @@
         "procurement#company-cards",
         "procurement#purchase-orders",
         "procurement#quotes",
+        "training#repayment",
         "travel-2026-01#hotels",
-        "travel-2026-07#hotels",
-        "it-security#passwords-and-sign-in"
+        "travel-2026-07#hotels"
       ],
-      "latency_ms": 3640,
-      "input_tokens": 813,
-      "output_tokens": 78
+      "latency_ms": 4464,
+      "input_tokens": 809,
+      "output_tokens": 118
     },
     {
       "id": "A25",
@@ -832,7 +857,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": true,
-      "answer": "No. Meals while travelling are SGD 75 per day for travel in Asia, and alcohol is not reimbursed.",
+      "answer": "Meals in Asia are currently allowed at a daily meal allowance of SGD 75 per day (not SGD 60). Alcohol is not reimbursed.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -840,15 +865,7 @@
           "policy": "Business Travel Policy",
           "version": "2026-07",
           "section": "Meals while travelling",
-          "quote": "The daily meal allowance is SGD 75 per day for travel in Asia and SGD 90 per day elsewhere.",
-          "superseded": false
-        },
-        {
-          "passage_id": "travel-2026-07#meals-while-travelling",
-          "policy": "Business Travel Policy",
-          "version": "2026-07",
-          "section": "Meals while travelling",
-          "quote": "Alcohol is not reimbursed.",
+          "quote": "The daily meal allowance is SGD 75 per day for travel in Asia and SGD 90 per day elsewhere. Alcohol is not reimbursed.",
           "superseded": false
         }
       ],
@@ -861,9 +878,9 @@
         "expenses#client-entertainment",
         "expenses#submitting-claims"
       ],
-      "latency_ms": 3608,
+      "latency_ms": 3473,
       "input_tokens": 860,
-      "output_tokens": 125
+      "output_tokens": 109
     },
     {
       "id": "U26",
@@ -885,7 +902,7 @@
         "travel-2026-07#hotels",
         "expenses#submitting-claims"
       ],
-      "latency_ms": 2022,
+      "latency_ms": 2348,
       "input_tokens": 810,
       "output_tokens": 41
     },
@@ -909,9 +926,9 @@
         "expenses#client-entertainment",
         "travel-2026-07#ground-transport"
       ],
-      "latency_ms": 2060,
+      "latency_ms": 2456,
       "input_tokens": 795,
-      "output_tokens": 44
+      "output_tokens": 154
     },
     {
       "id": "U28",
@@ -929,13 +946,13 @@
         "training#learning-budget",
         "leave#annual-leave",
         "training#study-leave",
+        "training#repayment",
         "onboarding#probation",
-        "onboarding#first-day",
-        "remote-work#office-days"
+        "onboarding#first-day"
       ],
-      "latency_ms": 1635,
-      "input_tokens": 820,
-      "output_tokens": 48
+      "latency_ms": 1636,
+      "input_tokens": 822,
+      "output_tokens": 47
     },
     {
       "id": "U29",
@@ -957,9 +974,9 @@
         "code-of-conduct#gifts",
         "procurement#company-cards"
       ],
-      "latency_ms": 1716,
+      "latency_ms": 2008,
       "input_tokens": 843,
-      "output_tokens": 63
+      "output_tokens": 57
     },
     {
       "id": "X30",
@@ -969,7 +986,7 @@
       "correct": true,
       "wrong": false,
       "retrieval_hit": null,
-      "answer": "Business class is not always allowed. Business class is allowed only for flights longer than 10 hours and needs written approval from a director.",
+      "answer": "Business class is not always allowed. It is allowed only for flights longer than 10 hours and needs written approval from a director.",
       "as_of": "2026-12-15",
       "citations": [
         {
@@ -978,14 +995,6 @@
           "version": "2026-07",
           "section": "Booking flights",
           "quote": "Business class is allowed only for flights longer than 10 hours and needs written approval from a director.",
-          "superseded": false
-        },
-        {
-          "passage_id": "travel-2026-07#booking-flights",
-          "policy": "Business Travel Policy",
-          "version": "2026-07",
-          "section": "Booking flights",
-          "quote": "Premium economy is allowed for flights longer than 6 hours.",
           "superseded": false
         }
       ],
@@ -998,9 +1007,9 @@
         "travel-2026-01#meals-while-travelling",
         "travel-2026-07#hotels"
       ],
-      "latency_ms": 2014,
+      "latency_ms": 1910,
       "input_tokens": 883,
-      "output_tokens": 125
+      "output_tokens": 94
     }
   ]
 }

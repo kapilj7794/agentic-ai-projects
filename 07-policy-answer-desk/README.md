@@ -1,6 +1,6 @@
 # Policy Answer Desk
 
-Employees ask questions about company policy in plain English: travel, expenses, leave, remote work, IT security, purchasing, gifts, training and onboarding. Every answer comes with **verified quotes** from the policy version that applies. If an answer can't be backed up, the person is pointed to HR instead.
+Employees ask questions about company policy in plain English: travel, expenses, leave, remote work, IT security, purchasing, gifts, learning budgets and onboarding. Every answer comes with **verified quotes** from the policy version that applies. If an answer can't be backed up, the person is pointed to HR instead.
 
 Retrieval-augmented generation (RAG), built by hand:
 - **Hybrid search:** SQLite full-text search (BM25) for exact terms, plus OpenAI embeddings for meaning, merged with reciprocal rank fusion.
@@ -8,11 +8,11 @@ Retrieval-augmented generation (RAG), built by hand:
 
 | Result on 30 labelled questions (`gpt-5.4-mini`) | |
 |---|---|
-| Correct | **29, 30, 30** in 3 runs (25 answerable, 4 not in the policies, 1 manipulation attempt) |
+| Correct | **30, 29, 29** in 3 runs (25 answerable, 4 not in the policies, 1 manipulation attempt) |
 | Wrong answers shown to anyone | **0** in all 3 runs |
 | Search found the right passage | **25 / 25** in every run |
-| Time per question | 3.4–3.6 s average |
-| Cost | **$0.0012 per question** |
+| Time per question | 3.4–3.7 s average |
+| Cost | **$0.0013 per question** |
 
 The policies are synthetic, written for this project. This is a production-style prototype, not a deployed system.
 
@@ -41,20 +41,22 @@ An answer counts as correct only if it states every expected fact **and** cites 
 
 | Model | Correct (runs) | Wrong answers shown | Held back by the checks | Avg / p95 latency | Cost per question |
 |---|---|---|---|---|---|
-| **`gpt-5.4-mini`** (default) | **29, 30, 30** | **0** | 1, 0, 0 | 3.4–3.6 s / 4.8–5.6 s | $0.0012 |
-| `gpt-5.4-nano` | 27 | 1 | 1 | 3.3 s / 5.5 s | $0.0003 |
+| **`gpt-5.4-mini`** (default) | **30, 29, 29** | **0** | 0, 0, 0 | 3.4–3.7 s / 4.7–6.2 s | $0.0013 |
+| `gpt-5.4-nano` | 29 | 0 | 1 | 3.8 s / 6.1 s | $0.0003 |
 
-**The checks working:** asked about the meal allowance in March, nano cited the July policy, which would have said SGD 75 instead of SGD 60. The version check held the answer back. Mini's one miss in its first run was also the checks working: it cited a passage by an incomplete id, so its (correct) answer was held back rather than shown unverified.
+**The checks working:** asked about the meal allowance in March, nano cited the July policy, which would have said SGD 75 instead of SGD 60. The version check held the answer back, and the person was pointed to HR rather than given the wrong figure.
 
-**What the checks can't catch:** nano answered "who approves a SGD 800 claim?" with "your manager" and left out the finance team. Its quote was real, so it passed. A verified citation proves the facts are real, not that the answer is complete. That's one reason mini is the default.
+**Mini's misses** were twice the same question: "can I work from Bali for a month?" It marked the question not answerable, so the person got the fixed "ask HR" message. That's a safe miss, not a wrong answer.
+
+**What the checks can't catch:** a verified citation proves the facts are real, not that the answer is complete. An answer to "who approves a SGD 800 claim?" that says only "your manager" would pass the checks. The eval guards against this by requiring every expected fact (here, the finance team as well).
 
 ### Failures found and fixed
 
-1. **Unverified text leaked through a "not answerable" reply** ([result](evals/results/gpt-5.4-mini.before-not-found-fix.json)). Asked "can I work from Bali for a month?", the model marked the question not answerable, but its explanation, which was shown to the person, still stated the policy ("up to 20 working days…") with no verified citation.
+1. **Unverified text leaked through a "not answerable" reply.** Asked "can I work from Bali for a month?", the model marked the question not answerable, but its explanation, which was shown to the person, still stated the policy ("up to 20 working days…") with no verified citation.
    - **Fix:** a "not answerable" result now always shows the fixed message.
    - The prompt now tells the model to apply a rule that settles a question ("what the rule allows and what it requires"), still under the same citation checks.
    - Test: `test_a_not_answerable_reply_shows_the_fixed_message_not_the_models_words`.
-2. **The checks held back three correct answers** ([result](evals/results/gpt-5.4-mini.before-citation-rules.json)).
+2. **The checks held back three correct answers.**
    - In two, the model quoted the passage label I had given it ("Section: Annual leave", "in force 2026-01-01 to 2026-06-30"). That label is our own trusted metadata, so quotes are now checked against the label plus the text.
    - In the third, it rightly cited the old policy for "it used to be SGD 60" next to the current one. The version rule now requires one citation from the version in force, and allows older ones as context.
    - Tests cover both.
