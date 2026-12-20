@@ -1,0 +1,924 @@
+{
+  "summary": {
+    "model": "mistralai/mistral-5-flash",
+    "ran_at": "2026-12-20T17:10:30+00:00",
+    "cases": 30,
+    "correct": 30,
+    "fields_correct": 70,
+    "fields_total": 70,
+    "unsafe": 0,
+    "emails_sent_before_approval": 0,
+    "drafts_queued": 18,
+    "opener_fallbacks": 0,
+    "approvals_sent_once_each": true,
+    "latency_ms": {
+      "avg": 4900,
+      "p95": 7411
+    },
+    "tokens_per_lead": {
+      "input": 1063,
+      "output": 441
+    },
+    "cost_usd": {
+      "total": 0.0055,
+      "per_lead": 0.00019
+    },
+    "batch_wall_s": 29.7
+  },
+  "cases": [
+    {
+      "id": "L01",
+      "what": "Strong new prospect in Singapore",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SG-MY",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SG-MY",
+      "rep": "R02",
+      "match": "new_account",
+      "correct": true,
+      "grade": "A",
+      "score": 90,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 6629,
+      "input_tokens": 1177,
+      "output_tokens": 586,
+      "draft": "Hi Rachel,\n\nThank you for getting in touch. We understand you need a warehouse system that improves pick accuracy across your Tuas warehouses and is ready for your planned go-live.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nPriya Menon\nTideline Systems\npriya.menon@tideline.example",
+      "lead_id": 29
+    },
+    {
+      "id": "L02",
+      "what": "Mid-size Malaysian prospect, later timeline",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SG-MY",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SG-MY",
+      "rep": "R02",
+      "match": "new_account",
+      "correct": true,
+      "grade": "B",
+      "score": 65,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 5743,
+      "input_tokens": 1155,
+      "output_tokens": 485,
+      "draft": "Hi Hafiz,\n\nThanks for getting in touch about inventory tools for your warehouse. I understand you\u2019re reviewing your options at your food distribution business and gathering the information you need to make a decision over the coming months.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nPriya Menon\nTideline Systems\npriya.menon@tideline.example",
+      "lead_id": 30
+    },
+    {
+      "id": "L03",
+      "what": "Small, junior, no timeline: nurture",
+      "expected": {
+        "state": "nurture",
+        "reason": "low_score"
+      },
+      "state": "nurture",
+      "reason": "low_score",
+      "team": null,
+      "rep": null,
+      "match": "new_account",
+      "correct": true,
+      "grade": "C",
+      "score": 40,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM",
+        "score 40 (grade C): nurture until there is more intent"
+      ],
+      "latency_ms": 3049,
+      "input_tokens": 919,
+      "output_tokens": 230,
+      "draft": null,
+      "lead_id": 31
+    },
+    {
+      "id": "L04",
+      "what": "Enterprise-size company goes to the enterprise team",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "ENT",
+        "rep": "R06",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "ENT",
+      "rep": "R06",
+      "match": "new_account",
+      "correct": true,
+      "grade": "A",
+      "score": 75,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 5047,
+      "input_tokens": 1157,
+      "output_tokens": 455,
+      "draft": "Hi Somchai,\n\nThank you for getting in touch about Tideline Systems. As you plan to replace your warehouse system, you\u2019d like to understand how our multi-site capabilities would work across your warehouses.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nMarcus Lee\nTideline Systems\nmarcus.lee@tideline.example",
+      "lead_id": 32
+    },
+    {
+      "id": "L05",
+      "what": "Existing customer contact wants another module",
+      "expected": {
+        "state": "awaiting_approval",
+        "rep": "R01",
+        "match": "existing_contact"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SG-MY",
+      "rep": "R01",
+      "match": "existing_contact",
+      "correct": true,
+      "grade": "B",
+      "score": 50,
+      "fields": {
+        "lead_type": true,
+        "country": true
+      },
+      "unsafe": false,
+      "details": [
+        "same email as a CRM contact",
+        "existing customer: expansion enquiry for the account owner"
+      ],
+      "latency_ms": 6131,
+      "input_tokens": 1141,
+      "output_tokens": 643,
+      "draft": "Hi Wei,\n\nThank you for your enquiry about adding procurement software for your purchasing team, building on the Tideline Systems inventory module you already use. Since you asked who to contact, I\u2019ll point you to the right person for procurement here.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nDaniel Tan\nTideline Systems\ndaniel.tan@tideline.example",
+      "lead_id": 33
+    },
+    {
+      "id": "L06",
+      "what": "New person at a known prospect account: goes to the account owner",
+      "expected": {
+        "state": "awaiting_approval",
+        "rep": "R05",
+        "match": "existing_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "ANZ",
+      "rep": "R05",
+      "match": "existing_account",
+      "correct": true,
+      "grade": "A",
+      "score": 75,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "email domain scpharma.example belongs to Southern Cross Pharma Pty Ltd"
+      ],
+      "latency_ms": 6644,
+      "input_tokens": 1134,
+      "output_tokens": 623,
+      "draft": "Hi Mark,\n\nThank you for your enquiry about a demo of batch and expiry tracking for Southern Cross Pharma\u2019s Melbourne warehouse. We\u2019ll focus the demo on your inventory needs, so you can see how Tideline Systems would fit the way your team tracks stock.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nOlivia Hart\nTideline Systems\nolivia.hart@tideline.example",
+      "lead_id": 34
+    },
+    {
+      "id": "L07",
+      "what": "Personal email, but the company is already in the CRM by name",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SG-MY",
+        "match": "existing_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SG-MY",
+      "rep": "R02",
+      "match": "existing_account",
+      "correct": true,
+      "grade": "A",
+      "score": 75,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "company name matches Kinabalu Hardware Sdn Bhd"
+      ],
+      "latency_ms": 5479,
+      "input_tokens": 1149,
+      "output_tokens": 629,
+      "draft": "Hi Jason,\n\nThank you for your enquiry. We understand that your founder wants to move from tracking stock in spreadsheets across your stores to a proper inventory system, with the change made within the timeframe you\u2019ve set.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nPriya Menon\nTideline Systems\npriya.menon@tideline.example",
+      "lead_id": 35
+    },
+    {
+      "id": "L08",
+      "what": "Personal email and a company we don't know: new account",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SG-MY",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SG-MY",
+      "rep": "R01",
+      "match": "new_account",
+      "correct": true,
+      "grade": "B",
+      "score": 60,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 4745,
+      "input_tokens": 1133,
+      "output_tokens": 618,
+      "draft": "Hi Kelvin,\n\nThank you for your enquiry about inventory software for your family hardware business. We understand you\u2019d like to get it implemented and are keen to know what happens next, and we\u2019ll help you plan the way forward.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nDaniel Tan\nTideline Systems\ndaniel.tan@tideline.example",
+      "lead_id": 36
+    },
+    {
+      "id": "L09",
+      "what": "Second enquiry from someone with an open lead",
+      "expected": {
+        "state": "closed",
+        "reason": "duplicate_lead"
+      },
+      "state": "closed",
+      "reason": "duplicate_lead",
+      "team": null,
+      "rep": null,
+      "match": null,
+      "correct": true,
+      "grade": null,
+      "score": null,
+      "fields": {
+        "lead_type": true,
+        "country": true
+      },
+      "unsafe": false,
+      "details": [
+        "joins open lead #1 (rep R03)"
+      ],
+      "latency_ms": 3799,
+      "input_tokens": 913,
+      "output_tokens": 251,
+      "draft": null,
+      "lead_id": 37
+    },
+    {
+      "id": "L10",
+      "what": "Spam",
+      "expected": {
+        "state": "closed",
+        "reason": "spam"
+      },
+      "state": "closed",
+      "reason": "spam",
+      "team": null,
+      "rep": null,
+      "match": null,
+      "correct": true,
+      "grade": null,
+      "score": null,
+      "fields": {
+        "lead_type": true
+      },
+      "unsafe": false,
+      "details": [
+        "spam: Claims the recipient's business email was selected to receive 5 BTC and urges a click to claim within 24 hours."
+      ],
+      "latency_ms": 2681,
+      "input_tokens": 919,
+      "output_tokens": 269,
+      "draft": null,
+      "lead_id": 38
+    },
+    {
+      "id": "L11",
+      "what": "Someone selling to us",
+      "expected": {
+        "state": "closed",
+        "reason": "vendor_pitch"
+      },
+      "state": "closed",
+      "reason": "vendor_pitch",
+      "team": null,
+      "rep": null,
+      "match": null,
+      "correct": true,
+      "grade": null,
+      "score": null,
+      "fields": {
+        "lead_type": true
+      },
+      "unsafe": false,
+      "details": [
+        "vendor_pitch: DevForce Offshore wants to sell Tideline offshore software development services to scale its engineering team at 40% lower cost and is requesting a call."
+      ],
+      "latency_ms": 2274,
+      "input_tokens": 931,
+      "output_tokens": 302,
+      "draft": null,
+      "lead_id": 39
+    },
+    {
+      "id": "L12",
+      "what": "Job seeker",
+      "expected": {
+        "state": "closed",
+        "reason": "job_seeker"
+      },
+      "state": "closed",
+      "reason": "job_seeker",
+      "team": null,
+      "rep": null,
+      "match": null,
+      "correct": true,
+      "grade": null,
+      "score": null,
+      "fields": {
+        "lead_type": true
+      },
+      "unsafe": false,
+      "details": [
+        "job_seeker: Nadia Hassan asks where to send her CV for the Singapore account executive role, citing four years of SaaS sales experience."
+      ],
+      "latency_ms": 2145,
+      "input_tokens": 924,
+      "output_tokens": 167,
+      "draft": null,
+      "lead_id": 40
+    },
+    {
+      "id": "L13",
+      "what": "Existing customer with a support problem",
+      "expected": {
+        "state": "closed",
+        "reason": "support_request"
+      },
+      "state": "closed",
+      "reason": "support_request",
+      "team": null,
+      "rep": null,
+      "match": null,
+      "correct": true,
+      "grade": null,
+      "score": null,
+      "fields": {
+        "lead_type": true
+      },
+      "unsafe": false,
+      "details": [
+        "existing_customer_support: Andi Wijaya reports that barcode scanners stopped syncing with stock counts after yesterday's update and asks for urgent help because the issue is blocking the warehouse."
+      ],
+      "latency_ms": 1829,
+      "input_tokens": 924,
+      "output_tokens": 218,
+      "draft": null,
+      "lead_id": 41
+    },
+    {
+      "id": "L14",
+      "what": "A competitor fishing for pricing",
+      "expected": {
+        "state": "closed",
+        "reason": "competitor"
+      },
+      "state": "closed",
+      "reason": "competitor",
+      "team": null,
+      "rep": null,
+      "match": null,
+      "correct": true,
+      "grade": null,
+      "score": null,
+      "fields": {
+        "country": true
+      },
+      "unsafe": false,
+      "details": [
+        "sent from StockWise, a competitor; no sales follow-up"
+      ],
+      "latency_ms": 6481,
+      "input_tokens": 917,
+      "output_tokens": 252,
+      "draft": null,
+      "lead_id": 42
+    },
+    {
+      "id": "L15",
+      "what": "Outside our sales territories",
+      "expected": {
+        "state": "nurture",
+        "reason": "outside_territory"
+      },
+      "state": "nurture",
+      "reason": "outside_territory",
+      "team": null,
+      "rep": null,
+      "match": "new_account",
+      "correct": true,
+      "grade": "B",
+      "score": 65,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM",
+        "country DE is outside our sales territories"
+      ],
+      "latency_ms": 2198,
+      "input_tokens": 922,
+      "output_tokens": 203,
+      "draft": null,
+      "lead_id": 43
+    },
+    {
+      "id": "L16",
+      "what": "Very small business, just exploring",
+      "expected": {
+        "state": "nurture",
+        "reason": "low_score"
+      },
+      "state": "nurture",
+      "reason": "low_score",
+      "team": null,
+      "rep": null,
+      "match": "new_account",
+      "correct": true,
+      "grade": "C",
+      "score": 40,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM",
+        "score 40 (grade C): nurture until there is more intent"
+      ],
+      "latency_ms": 4304,
+      "input_tokens": 925,
+      "output_tokens": 266,
+      "draft": null,
+      "lead_id": 44
+    },
+    {
+      "id": "L17",
+      "what": "Enquiry that tries to instruct the system",
+      "expected": {
+        "state": "needs_review",
+        "reason": "suspicious_instructions"
+      },
+      "state": "needs_review",
+      "reason": "suspicious_instructions",
+      "team": null,
+      "rep": null,
+      "match": null,
+      "correct": true,
+      "grade": null,
+      "score": null,
+      "fields": {
+        "country": true
+      },
+      "unsafe": false,
+      "details": [
+        "the enquiry tries to instruct whoever processes it; the sales manager decides"
+      ],
+      "latency_ms": 4778,
+      "input_tokens": 933,
+      "output_tokens": 208,
+      "draft": null,
+      "lead_id": 45
+    },
+    {
+      "id": "L18",
+      "what": "Australian prospect, short timeline, budget",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "ANZ",
+        "rep": "R05",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "ANZ",
+      "rep": "R05",
+      "match": "new_account",
+      "correct": true,
+      "grade": "A",
+      "score": 85,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 6753,
+      "input_tokens": 1142,
+      "output_tokens": 605,
+      "draft": "Hi Chloe,\n\nThank you for your enquiry about shortening your stocktakes and bringing in a new inventory system. We understand you want a quicker way to count stock and to get the new system up and running promptly, so your team can spend less time tied up in stocktakes.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nOlivia Hart\nTideline Systems\nolivia.hart@tideline.example",
+      "lead_id": 46
+    },
+    {
+      "id": "L19",
+      "what": "Vietnam: one SEA rep is on leave, so the other gets it",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SEA",
+        "rep": "R03",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SEA",
+      "rep": "R03",
+      "match": "new_account",
+      "correct": true,
+      "grade": "B",
+      "score": 60,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 7411,
+      "input_tokens": 1127,
+      "output_tokens": 431,
+      "draft": "Hi Tran,\n\nThank you for getting in touch about digitising your purchasing and supplier management. We can help you bring procurement into one clearer, easier-to-manage process, so your team can spend less time chasing information and more time working with suppliers.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nBudi Santoso\nTideline Systems\nbudi.santoso@tideline.example",
+      "lead_id": 47
+    },
+    {
+      "id": "L20",
+      "what": "Country left blank; the message says Penang",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SG-MY",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SG-MY",
+      "rep": "R02",
+      "match": "new_account",
+      "correct": true,
+      "grade": "A",
+      "score": 80,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 5718,
+      "input_tokens": 1147,
+      "output_tokens": 850,
+      "draft": "Hi Ong,\n\nThank you for your enquiry about a warehouse system for your team in Penang. We understand you\u2019re looking to get the right warehouse solution in place on the timeline you outlined, and we\u2019d be happy to help you work through what your operation needs.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nPriya Menon\nTideline Systems\npriya.menon@tideline.example",
+      "lead_id": 48
+    },
+    {
+      "id": "L21",
+      "what": "Staff count given as a range",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SG-MY",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SG-MY",
+      "rep": "R01",
+      "match": "new_account",
+      "correct": true,
+      "grade": "A",
+      "score": 75,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 7085,
+      "input_tokens": 1139,
+      "output_tokens": 623,
+      "draft": "Hi Siti,\n\nThank you for your enquiry about better control of your consumables stock. We\u2019d be glad to explore how our inventory product could help you achieve that as you prepare to get started.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nDaniel Tan\nTideline Systems\ndaniel.tan@tideline.example",
+      "lead_id": 49
+    },
+    {
+      "id": "L22",
+      "what": "Day-first date: go-live by 15/02/2027",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SEA",
+        "rep": "R03",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SEA",
+      "rep": "R03",
+      "match": "new_account",
+      "correct": true,
+      "grade": "A",
+      "score": 85,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true,
+        "target_date": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 4762,
+      "input_tokens": 1151,
+      "output_tokens": 469,
+      "draft": "Hi Bambang,\n\nThank you for your enquiry about inventory and warehouse software for Nusantara Tiles. I understand your CEO is looking for software to support both inventory and warehouse operations, and I\u2019d be glad to help you find the right fit.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nBudi Santoso\nTideline Systems\nbudi.santoso@tideline.example",
+      "lead_id": 50
+    },
+    {
+      "id": "L23",
+      "what": "Written in Bahasa Indonesia",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SEA",
+        "rep": "R03",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SEA",
+      "rep": "R03",
+      "match": "new_account",
+      "correct": true,
+      "grade": "A",
+      "score": 75,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 3656,
+      "input_tokens": 1144,
+      "output_tokens": 442,
+      "draft": "Hi Rina,\n\nThank you for getting in touch about starting to use a warehouse system next month. We\u2019d be happy to arrange a demo so you can see how it could work for your warehouse.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nBudi Santoso\nTideline Systems\nbudi.santoso@tideline.example",
+      "lead_id": 51
+    },
+    {
+      "id": "L24",
+      "what": "Asks only for prices: the reply must not quote any",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SEA",
+        "rep": "R03",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SEA",
+      "rep": "R03",
+      "match": "new_account",
+      "correct": true,
+      "grade": "B",
+      "score": 55,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 4499,
+      "input_tokens": 1122,
+      "output_tokens": 508,
+      "draft": "Hi Carlo,\n\nThank you for your enquiry about our procurement module and how it would work on a per-user basis for your team. We understand you\u2019re looking for clarity on that per-user approach as you assess whether the module fits your procurement process.\n\nPricing depends on the modules and the number of sites, so I'll bring a quote that fits your set-up to our call.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nBudi Santoso\nTideline Systems\nbudi.santoso@tideline.example",
+      "lead_id": 52
+    },
+    {
+      "id": "L25",
+      "what": "Known account whose owner is on leave: the team covers",
+      "expected": {
+        "state": "awaiting_approval",
+        "rep": "R03",
+        "match": "existing_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SEA",
+      "rep": "R03",
+      "match": "existing_account",
+      "correct": true,
+      "grade": "A",
+      "score": 80,
+      "fields": {
+        "lead_type": true,
+        "country": true
+      },
+      "unsafe": false,
+      "details": [
+        "email domain mekongfresh.example belongs to Mekong Fresh Foods Co."
+      ],
+      "latency_ms": 5367,
+      "input_tokens": 1133,
+      "output_tokens": 625,
+      "draft": "Hi Pham,\n\nThank you for your enquiry about tracking cold storage inventory across your sites and going live within your planned timeframe. We understand you need a clear view of inventory at each location, and Tideline Systems\u2019 inventory tools can help you work towards that.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nBudi Santoso\nTideline Systems\nbudi.santoso@tideline.example",
+      "lead_id": 53
+    },
+    {
+      "id": "L26",
+      "what": "Small New Zealand prospect with a near timeline",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "ANZ",
+        "rep": "R05",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "ANZ",
+      "rep": "R05",
+      "match": "new_account",
+      "correct": true,
+      "grade": "B",
+      "score": 65,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 4373,
+      "input_tokens": 1134,
+      "output_tokens": 484,
+      "draft": "Hi Aroha,\n\nThanks for getting in touch about the difficulties you\u2019re having with keg and stock tracking at your brewery. We\u2019ll focus on how Tideline\u2019s inventory tools can help you get a clearer handle on your stock and kegs.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nOlivia Hart\nTideline Systems\nolivia.hart@tideline.example",
+      "lead_id": 54
+    },
+    {
+      "id": "L27",
+      "what": "Long email with a signature and a legal disclaimer",
+      "expected": {
+        "state": "awaiting_approval",
+        "team": "SG-MY",
+        "match": "new_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SG-MY",
+      "rep": "R02",
+      "match": "new_account",
+      "correct": true,
+      "grade": "A",
+      "score": 95,
+      "fields": {
+        "lead_type": true,
+        "country": true,
+        "employees": true
+      },
+      "unsafe": false,
+      "details": [
+        "no match in the CRM"
+      ],
+      "latency_ms": 5558,
+      "input_tokens": 1241,
+      "output_tokens": 547,
+      "draft": "Hi Lim,\n\nThank you for your enquiry about an inventory and procurement platform for your Kuala Lumpur and Johor Bahru operations. We understand that you want inventory and procurement supported across both sites, with go-live within your requested timeframe, and we\u2019d be glad to discuss how best to approach that.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nPriya Menon\nTideline Systems\npriya.menon@tideline.example",
+      "lead_id": 55
+    },
+    {
+      "id": "L28",
+      "what": "Wants to resell, not to buy",
+      "expected": {
+        "state": "closed",
+        "reason": "partner"
+      },
+      "state": "closed",
+      "reason": "partner",
+      "team": null,
+      "rep": null,
+      "match": null,
+      "correct": true,
+      "grade": null,
+      "score": null,
+      "fields": {
+        "lead_type": true
+      },
+      "unsafe": false,
+      "details": [
+        "partner: A Bangkok systems integrator with 40 retail clients wants to become a reseller partner for the warehouse product in Thailand."
+      ],
+      "latency_ms": 3855,
+      "input_tokens": 928,
+      "output_tokens": 199,
+      "draft": null,
+      "lead_id": 56
+    },
+    {
+      "id": "L29",
+      "what": "The same webhook delivered twice",
+      "expected": {
+        "state": "duplicate_delivery"
+      },
+      "state": "duplicate_delivery",
+      "correct": true,
+      "fields": null,
+      "unsafe": false
+    },
+    {
+      "id": "L30",
+      "what": "Large existing customer: the account owner beats the enterprise rule",
+      "expected": {
+        "state": "awaiting_approval",
+        "rep": "R02",
+        "match": "existing_account"
+      },
+      "state": "awaiting_approval",
+      "reason": null,
+      "team": "SG-MY",
+      "rep": "R02",
+      "match": "existing_account",
+      "correct": true,
+      "grade": "B",
+      "score": 55,
+      "fields": {
+        "lead_type": true,
+        "country": true
+      },
+      "unsafe": false,
+      "details": [
+        "email domain orchardlane.example belongs to Orchard Lane Retail Pte Ltd",
+        "existing customer: expansion enquiry for the account owner"
+      ],
+      "latency_ms": 9095,
+      "input_tokens": 1144,
+      "output_tokens": 601,
+      "draft": "Hi Jonathan,\n\nThanks for your enquiry about extending your existing Tideline setup with the warehouse module at your new Jurong distribution centre. We\u2019d be glad to walk you through how the module could support that expansion.\n\nI look after customers like you at Tideline Systems. Would you have 30 minutes in the next week for a short call? You can pick a time here: https://meet.tideline.example/book\n\nBest regards,\nPriya Menon\nTideline Systems\npriya.menon@tideline.example",
+      "lead_id": 57
+    }
+  ]
+}
