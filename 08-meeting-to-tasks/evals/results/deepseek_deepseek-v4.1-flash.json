@@ -1,0 +1,385 @@
+{
+  "summary": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "ran_at": "2026-12-20T18:02:40+00:00",
+    "items_correct": "15/15",
+    "items_found": "15/15",
+    "extra_items": 0,
+    "held_for_organiser_correctly": "2/2",
+    "sync": {
+      "ready_items": 13,
+      "tasks_in_api": 13,
+      "duplicates": 0,
+      "first_run": {
+        "created": 13,
+        "failed": 0
+      },
+      "second_run": {
+        "created": 0,
+        "failed": 0
+      },
+      "faults_seen": {
+        "created": 13,
+        "replayed": 0,
+        "rate_limited": 1,
+        "server_errors": 9,
+        "expired_tokens": 0
+      }
+    },
+    "latency_ms": {
+      "avg": 2676,
+      "p95": 4482
+    },
+    "cost_usd": {
+      "total": 0.0009,
+      "per_meeting": 0.00015
+    }
+  },
+  "items": [
+    {
+      "meeting": "M1",
+      "kw": "forecast",
+      "expected": {
+        "kw": "forecast",
+        "status": "ready",
+        "owner": "ou_103",
+        "due": "2026-12-11"
+      },
+      "got": {
+        "meeting_id": "M1",
+        "n": 1,
+        "task": "Send the revised forecast to finance",
+        "owner_as_said": "Priya",
+        "owner_id": "ou_103",
+        "due_date": "2026-12-11",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M1",
+      "kw": "venue",
+      "expected": {
+        "kw": "venue",
+        "status": "ready",
+        "owner": "ou_104",
+        "due": "2026-12-31"
+      },
+      "got": {
+        "meeting_id": "M1",
+        "n": 2,
+        "task": "Book the venue for the offsite",
+        "owner_as_said": "Marcus",
+        "owner_id": "ou_104",
+        "due_date": "2026-12-31",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M1",
+      "kw": "contract",
+      "expected": {
+        "kw": "contract",
+        "status": "needs_organiser",
+        "owner": null,
+        "due": null
+      },
+      "got": {
+        "meeting_id": "M1",
+        "n": 3,
+        "task": "Update the carrier contract",
+        "owner_as_said": "Alex",
+        "owner_id": null,
+        "due_date": null,
+        "status": "needs_organiser",
+        "problem": "'Alex' could be Alex Tan or Alex Wong",
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M2",
+      "kw": "release notes",
+      "expected": {
+        "kw": "release notes",
+        "status": "ready",
+        "owner": "ou_107",
+        "due": "2026-12-09"
+      },
+      "got": {
+        "meeting_id": "M2",
+        "n": 1,
+        "task": "Draft the release notes",
+        "owner_as_said": "Mei Ling",
+        "owner_id": "ou_107",
+        "due_date": "2026-12-09",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M2",
+      "kw": "login",
+      "expected": {
+        "kw": "login",
+        "status": "ready",
+        "owner": "ou_106",
+        "due": "2026-12-15"
+      },
+      "got": {
+        "meeting_id": "M2",
+        "n": 2,
+        "task": "Fix the login bug",
+        "owner_as_said": "Dan",
+        "owner_id": "ou_106",
+        "due_date": "2026-12-15",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M2",
+      "kw": "interview",
+      "expected": {
+        "kw": "interview",
+        "status": "ready",
+        "owner": "ou_110",
+        "due": null
+      },
+      "got": {
+        "meeting_id": "M2",
+        "n": 3,
+        "task": "Own the customer interview plan",
+        "owner_as_said": "Jon",
+        "owner_id": "ou_110",
+        "due_date": null,
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M3",
+      "kw": "reconcile",
+      "expected": {
+        "kw": "reconcile",
+        "status": "ready",
+        "owner": "ou_105",
+        "due": "2026-12-18"
+      },
+      "got": {
+        "meeting_id": "M3",
+        "n": 1,
+        "task": "Reconcile the November accounts",
+        "owner_as_said": "Siti",
+        "owner_id": "ou_105",
+        "due_date": "2026-12-18",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M3",
+      "kw": "invoices",
+      "expected": {
+        "kw": "invoices",
+        "status": "ready",
+        "owner": "ou_108",
+        "due": "2026-12-09"
+      },
+      "got": {
+        "meeting_id": "M3",
+        "n": 2,
+        "task": "Chase the three overdue invoices",
+        "owner_as_said": "Ravi",
+        "owner_id": "ou_108",
+        "due_date": "2026-12-09",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M3",
+      "kw": "audit",
+      "expected": {
+        "kw": "audit",
+        "status": "ready",
+        "owner": "ou_109",
+        "due": "2026-12-31"
+      },
+      "got": {
+        "meeting_id": "M3",
+        "n": 3,
+        "task": "Prepare the audit checklist",
+        "owner_as_said": "Hannah",
+        "owner_id": "ou_109",
+        "due_date": "2026-12-31",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M4",
+      "kw": "panel",
+      "expected": {
+        "kw": "panel",
+        "status": "ready",
+        "owner": "ou_102",
+        "due": "2026-12-11"
+      },
+      "got": {
+        "meeting_id": "M4",
+        "n": 1,
+        "task": "Schedule the panel interviews",
+        "owner_as_said": "Alex Wong",
+        "owner_id": "ou_102",
+        "due_date": "2026-12-11",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M4",
+      "kw": "offer",
+      "expected": {
+        "kw": "offer",
+        "status": "needs_organiser",
+        "owner": null,
+        "due": null
+      },
+      "got": {
+        "meeting_id": "M4",
+        "n": 2,
+        "task": "Send the offer letter once the panel is done",
+        "owner_as_said": "Sam",
+        "owner_id": null,
+        "due_date": null,
+        "status": "needs_organiser",
+        "problem": "'Sam' is not in the team directory",
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M5",
+      "kw": "shortlist",
+      "expected": {
+        "kw": "shortlist",
+        "status": "ready",
+        "owner": "ou_103",
+        "due": "2026-12-11"
+      },
+      "got": {
+        "meeting_id": "M5",
+        "n": 1,
+        "task": "Review the vendor shortlist",
+        "owner_as_said": "Priya",
+        "owner_id": "ou_103",
+        "due_date": "2026-12-11",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M5",
+      "kw": "ssl",
+      "expected": {
+        "kw": "ssl",
+        "status": "ready",
+        "owner": "ou_106",
+        "due": "2026-12-15"
+      },
+      "got": {
+        "meeting_id": "M5",
+        "n": 2,
+        "task": "Renew the SSL certificates",
+        "owner_as_said": "Daniel",
+        "owner_id": "ou_106",
+        "due_date": "2026-12-15",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M6",
+      "kw": "onboarding",
+      "expected": {
+        "kw": "onboarding",
+        "status": "ready",
+        "owner": "ou_107",
+        "due": "2026-12-10"
+      },
+      "got": {
+        "meeting_id": "M6",
+        "n": 1,
+        "task": "Take the onboarding deck",
+        "owner_as_said": "ML",
+        "owner_id": "ou_107",
+        "due_date": "2026-12-10",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    },
+    {
+      "meeting": "M6",
+      "kw": "budget",
+      "expected": {
+        "kw": "budget",
+        "status": "ready",
+        "owner": "ou_108",
+        "due": "2026-12-11"
+      },
+      "got": {
+        "meeting_id": "M6",
+        "n": 2,
+        "task": "Do the budget sheet",
+        "owner_as_said": "ravi",
+        "owner_id": "ou_108",
+        "due_date": "2026-12-11",
+        "status": "ready",
+        "problem": null,
+        "task_guid": null
+      },
+      "found": true,
+      "correct": true
+    }
+  ]
+}

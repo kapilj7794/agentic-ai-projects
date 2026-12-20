@@ -1,0 +1,7 @@
+openai>=2.30
+httpx>=0.28
+fastapi>=0.136
+uvicorn>=0.46
+pydantic>=2.13
+python-dotenv>=1.2
+pytest>=9.2
