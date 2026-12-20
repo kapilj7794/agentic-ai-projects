@@ -9,6 +9,7 @@ Rules that protect money are enforced here, inside one transaction with the writ
 
 from __future__ import annotations
 
+import math
 import csv
 import json
 import sqlite3
@@ -532,7 +533,7 @@ class Store:
                 "reasons": dict(sorted(reasons.items(), key=lambda kv: -kv[1])),
                 "stopped_for_review_sgd": cents(held_sgd),
                 "latency_ms": {"avg": round(sum(latencies) / len(latencies)) if latencies else None,
-                               "p95": latencies[int(0.95 * (len(latencies) - 1))] if latencies else None},
+                               "p95": latencies[math.ceil(0.95 * len(latencies)) - 1] if latencies else None},
                 "tokens": {"input": sum(r["input_tokens"] for r in decided),
                            "output": sum(r["output_tokens"] for r in decided)},
                 "model_cost_usd": round(cost, 4),

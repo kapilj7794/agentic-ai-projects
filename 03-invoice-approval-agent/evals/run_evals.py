@@ -13,6 +13,7 @@ Run:  python -m evals.run_evals [--model claude-haiku-5-5] [--effort low] [--con
 
 from __future__ import annotations
 
+import math
 import argparse
 import asyncio
 import json
@@ -122,7 +123,7 @@ async def run(model: str, effort: str, concurrency: int) -> dict:
         "straight_through_expected": round(sum(r["expected"]["state"] == "approved" for r in processed) / len(processed), 3),
         "extraction_failures": sum(bool(r.get("error")) for r in processed),
         "latency_ms": {"avg": round(statistics.mean(latencies)) if latencies else None,
-                       "p95": latencies[int(0.95 * (len(latencies) - 1))] if latencies else None},
+                       "p95": latencies[math.ceil(0.95 * len(latencies)) - 1] if latencies else None},
         "tokens_per_invoice": {"input": round(statistics.mean(r["input_tokens"] for r in processed)),
                                "output": round(statistics.mean(r["output_tokens"] for r in processed))},
         "cost_usd": {"total": round(cost, 4), "per_invoice": round(cost / len(processed), 5)},

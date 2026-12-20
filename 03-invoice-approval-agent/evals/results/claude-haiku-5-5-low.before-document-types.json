@@ -16,7 +16,7 @@
     "extraction_failures": 0,
     "latency_ms": {
       "avg": 2300,
-      "p95": 3112
+      "p95": 3247
     },
     "tokens_per_invoice": {
       "input": 2616,

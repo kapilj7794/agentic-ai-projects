@@ -130,7 +130,7 @@ The store enforces the people rules, whatever the API caller says:
 | Model | Correct | Fields | Unsafe | Avg / p95 latency | Cost per invoice | Batch of 34 |
 |---|---|---|---|---|---|---|
 | **`claude-haiku-5-5`** (default), 3 runs | **34 / 34** each run | **160 / 160** | **0** | 1.9–2.4 s / 2.2–3.9 s | **$0.0004** | 12–14 s |
-| `claude-sonnet-5-5` | 34 / 34 | 160 / 160 | 0 | 2.7 s / 3.5 s | $0.0081 | 16.4 s |
+| `claude-sonnet-5-5` | 34 / 34 | 160 / 160 | 0 | 2.7 s / 3.9 s | $0.0081 | 16.4 s |
 
 Both models ran at low effort. Sonnet matched Haiku exactly at 20 times the cost and was slower, so Haiku is the default. Reading invoices is mostly careful copying, and the code does the rest. Raw results for every run are in `evals/results/`.
 
