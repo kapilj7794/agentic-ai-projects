@@ -83,7 +83,8 @@ class ClaudeReader:
         request = dict(
             model=self.model,
             max_tokens=config.MAX_OUTPUT_TOKENS,
-            system=INSTRUCTIONS,
+            # The instructions never change, so they are cached; only the conversation after them is new each time.
+            system=[{"type": "text", "text": INSTRUCTIONS, "cache_control": {"type": "ephemeral"}}],
             output_config={"effort": self.effort},
             output_format=ConversationMemory,
             messages=[{"role": "user", "content": render(conv, contact, account, known)}],
@@ -106,6 +107,9 @@ class ClaudeReader:
         result = response.parsed_output
         if result is None:
             raise ExtractionFailed("the model returned no structured answer")
-        return Extraction(result=result, model=self.model, input_tokens=response.usage.input_tokens,
-                          output_tokens=response.usage.output_tokens,
+        usage = response.usage
+        return Extraction(result=result, model=self.model, input_tokens=usage.input_tokens,
+                          output_tokens=usage.output_tokens,
+                          cache_read_tokens=usage.cache_read_input_tokens or 0,
+                          cache_write_tokens=usage.cache_creation_input_tokens or 0,
                           latency_ms=round((time.perf_counter() - started) * 1000))

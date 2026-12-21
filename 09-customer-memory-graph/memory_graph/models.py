@@ -73,9 +73,15 @@ class ConversationMemory(BaseModel):
 class Extraction(BaseModel):
     result: ConversationMemory
     model: str
-    input_tokens: int
+    input_tokens: int               # prompt tokens not served from the cache
     output_tokens: int
     latency_ms: int
+    cache_read_tokens: int = 0      # prompt tokens read from the prompt cache (billed at a tenth or less)
+    cache_write_tokens: int = 0     # prompt tokens written to the cache (billed at 1.25x, once per five minutes)
+
+    @property
+    def prompt_tokens(self) -> int:
+        return self.input_tokens + self.cache_read_tokens + self.cache_write_tokens
 
 
 class ExtractionFailed(Exception):

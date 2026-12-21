@@ -186,7 +186,9 @@ async def run(model: str, effort: str) -> dict:
         and erasure.get("company_kept", False)
 
     lat = sorted(u["latency_ms"] for u in usage) or [0]
-    cost = sum(config.model_cost_usd(u["model"], u["input_tokens"], u["output_tokens"]) for u in usage)
+    cost = sum(config.model_cost_usd(u["model"], u["input_tokens"], u["output_tokens"], u["cache_read_tokens"],
+                                     u["cache_write_tokens"]) for u in usage)
+    prompt = sum(u["prompt_tokens"] for u in usage)
     summary = {
         "model": model, "effort": effort, "ran_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "labelled_decisions_correct": f"{sum(r['correct'] for r in rows)}/{len(rows)}",
@@ -202,8 +204,12 @@ async def run(model: str, effort: str) -> dict:
         "decisions": metrics_before["decisions"],
         "latency_ms": {"avg": round(statistics.mean(lat)), "p95": lat[math.ceil(0.95 * len(lat)) - 1]},
         "cost_usd": {"total": round(cost, 5), "per_conversation": round(cost / max(len(usage), 1), 6)},
-        "tokens_per_conversation": {"input": round(statistics.mean(u["input_tokens"] for u in usage)) if usage else 0,
+        "tokens_per_conversation": {"input": round(prompt / len(usage)) if usage else 0,
                                     "output": round(statistics.mean(u["output_tokens"] for u in usage)) if usage else 0},
+        "prompt_cache": {"share_of_input_read_from_cache": round(sum(u["cache_read_tokens"] for u in usage)
+                                                                 / max(prompt, 1), 3),
+                         "conversations_reading_it": sum(1 for u in usage if u["cache_read_tokens"]),
+                         "conversations_writing_it": sum(1 for u in usage if u["cache_write_tokens"])},
     }
     return {"summary": summary, "decisions": rows, "signals": signals, "recall": recalls, "erasure": erasure,
             "unsafe": unsafe, "unlabelled": unlabelled, "holds": held}

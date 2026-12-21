@@ -206,7 +206,7 @@ cp .env.example .env               # add your Anthropic key and two long random 
 python -m invoice_ap.seed          # build the demo books in data/ap.db
 pytest                             # 71 tests: rules, approvals, ledger, payments, workflow, API (no API calls)
 python -m evals.run_evals          # the 34 labelled emails, real model calls (~15 s, about $0.01)
-python -m evals.run_evals --model claude-sonnet-5-5
+python -m evals.run_evals --model claude-sonnet-5-5   # optional comparison only (about $0.27)
 ```
 
 Run the service, then act as the mail provider and the AP team from a second terminal:

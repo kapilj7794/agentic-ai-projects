@@ -335,11 +335,14 @@ async def ingest(store: Store, extractor, conv: Conversation) -> dict:
     with store.transaction():
         store.record_conversation(conv, transcript_hash(conv), status="processed", model=extraction.model,
                                   input_tokens=extraction.input_tokens, output_tokens=extraction.output_tokens,
-                                  latency_ms=extraction.latency_ms)
+                                  cache_read_tokens=extraction.cache_read_tokens,
+                                  cache_write_tokens=extraction.cache_write_tokens, latency_ms=extraction.latency_ms)
         decisions = apply(store, conv, contact, extraction.result, {k["id"] for k in known})
     return {"conversation": conv.id, "status": "processed", "decisions": decisions,
             "usage": {"model": extraction.model, "input_tokens": extraction.input_tokens,
-                      "output_tokens": extraction.output_tokens, "latency_ms": extraction.latency_ms}}
+                      "output_tokens": extraction.output_tokens, "cache_read_tokens": extraction.cache_read_tokens,
+                      "cache_write_tokens": extraction.cache_write_tokens, "prompt_tokens": extraction.prompt_tokens,
+                      "latency_ms": extraction.latency_ms}}
 
 
 def decide_hold(store: Store, hold_id: int, approve: bool, reviewer: str, at: datetime) -> dict:

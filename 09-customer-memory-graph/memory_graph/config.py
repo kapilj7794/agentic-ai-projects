@@ -79,16 +79,18 @@ PURPOSES: dict[str, set[str]] = {
 TRUST = {"system": 3, "reviewed": 3, "customer": 2, "colleague": 1, "agent": 1}
 
 # Model that reads the conversations. Sonnet is the default: across 3 eval runs it missed 1 of 162 labelled decisions,
-# against 6 for Haiku at medium effort (see the README). Haiku costs a twentieth as much; its misses are mostly safe ones.
+# against 6 for Haiku at medium effort (see the README). Haiku's price per token is a twentieth of Sonnet's; its misses are mostly safe ones.
 MODEL = os.getenv("MEMORY_MODEL", "claude-sonnet-5-5")
 EFFORT = os.getenv("MEMORY_EFFORT", "low")
 MAX_OUTPUT_TOKENS = 8000
 MODEL_TIMEOUT_S = 90
 
-# USD per million tokens (input, output), December 2026
+# USD per million tokens, December 2026. The instructions are the same for every conversation, so they are sent with
+# a cache marker: reading them back from the cache costs a fraction of the input price, and writing them (once per
+# five idle minutes) costs 1.25 times it.
 PRICES_PER_MTOK = {
-    "claude-haiku-5-5": (0.10, 0.50),
-    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125},
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_read": 0.10, "cache_write": 2.50},
 }
 
 # API keys. The chat platform and support assistant use the service key; reviewers and the privacy officer use the
@@ -97,6 +99,11 @@ SERVICE_API_KEY = os.getenv("SERVICE_API_KEY", "")
 STAFF_API_KEY = os.getenv("STAFF_API_KEY", "")
 
 
-def model_cost_usd(model: str, input_tokens: int, output_tokens: int) -> float:
-    price_in, price_out = PRICES_PER_MTOK.get(model, (0.0, 0.0))
-    return (input_tokens * price_in + output_tokens * price_out) / 1_000_000
+def model_cost_usd(model: str, input_tokens: int, output_tokens: int, cache_read_tokens: int = 0,
+                   cache_write_tokens: int = 0) -> float:
+    """input_tokens is the uncached part of the prompt, as the API reports it."""
+    p = PRICES_PER_MTOK.get(model)
+    if not p:
+        return 0.0
+    return (input_tokens * p["input"] + output_tokens * p["output"] + cache_read_tokens * p["cache_read"]
+            + cache_write_tokens * p["cache_write"]) / 1_000_000

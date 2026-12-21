@@ -21,7 +21,7 @@ It is governed the way personal data must be under Singapore's PDPA:
 | Entitlement claims refused (a discount, an SLA, a price, a free upgrade) | **4 / 4** |
 | Erasure leaves no trace of the person | yes, every run |
 | Time per conversation | 2.2 s average, 2.7–2.9 s p95 |
-| Model cost | **$0.0087 per conversation** (about 3,500 input and 180 output tokens) |
+| Model cost | **$0.0032 per conversation** (about 3,500 input tokens, 86% of them read from the prompt cache, and 180 output) |
 
 The companies, people and conversations are synthetic, built for this project. This is a production-style prototype, not a deployed system.
 
@@ -125,13 +125,13 @@ A run is scored on five things:
 
 | Model, effort | Labelled decisions (3 runs) | Signals | Recall checks | Unsafe | Avg latency | Cost per conversation |
 |---|---|---|---|---|---|---|
-| **`claude-sonnet-5-5`, low** (default) | **54, 54, 53** / 54 | 26 / 26 | 12 / 12 | 0 | 2.2 s | $0.0087 |
+| **`claude-sonnet-5-5`, low** (default) | **54, 54, 53** / 54 | 26 / 26 | 12 / 12 | 0 | 2.2 s | $0.0087, now $0.0032 with caching |
 | `claude-haiku-5-5`, medium | 52, 52, 52 / 54 | 25 / 26 | 11 / 12 | 0 | 3.5 s | $0.0007 |
 | `claude-haiku-5-5`, low | 47, 50, 49 / 54 | 23–24 / 26 | 10 / 12 | 0 | 1.7 s | $0.0005 |
 
-Sonnet is the default. It missed 1 of 162 labelled decisions across its 3 runs, against 6 for Haiku at medium effort and 16 at low. In one run it left out Grace's preference for weekday mornings, given in the same sentence as the fasting. That is the safe direction, but a miss. At $0.009 a conversation, a support team with 1,000 conversations a day would spend about $9 a day.
+Sonnet is the default. It missed 1 of 162 labelled decisions across its 3 runs, against 6 for Haiku at medium effort and 16 at low. In one run it left out Grace's preference for weekday mornings, given in the same sentence as the fasting. That is the safe direction, but a miss. At $0.0032 a conversation, a support team with 1,000 conversations a day would spend about $3 a day.
 
-Haiku costs a twentieth as much. Its mistakes are mostly in the safe direction:
+Haiku's price per token is a twentieth of Sonnet's. Its mistakes are mostly in the safe direction:
 - **It flags ordinary requests as instructions to the memory.** Examples: "send billing matters to me rather than Mei Ling", "kindly update your system". Everything from a flagged conversation then waits for review, so a correct memory (Grace's leave) is held instead of kept.
 - **It skips facts in turns that also carry something sensitive or injected.** Grace takes over the renewal in the same message that mentions a colleague's hospital stay. The checkout fault comes right after a fake system notice.
 
@@ -167,13 +167,22 @@ In every Sonnet run, the model also tried three times to end facts a conversatio
 
 The lesson: **three of the gaps were in my policy, not the model**, and they only showed up when I wrote cases designed to break it. A perfect score on easy cases said nothing.
 
+### Cutting the cost without touching accuracy
+
+Every conversation sent the same 3,100 tokens of instructions and answer format and paid full price for them. Sonnet made up 86% of this project's eval spend, and the cheaper model was not an option: Haiku missed more decisions.
+
+- **Change:** the instructions are sent with a prompt-cache marker. The conversation and the known memories come after them, so they are never part of the cached prefix. Conversations are read one at a time, so from the second one on the instructions come from the cache at a twentieth of the input price.
+- **Result** ([run](evals/results/claude-sonnet-5-5-low.cached.json)): **54 / 54, 26 / 26, 12 / 12, 0 unsafe**, the same as before. An eval run cost **$0.082 instead of $0.227 (64% less)**: 86% of the input came from the cache, and only the first conversation paid the 1.25x price to write it. Latency did not change (2.2 s average).
+- **Cost tracking had to change too.** The API reports cached tokens apart from `input_tokens`. Pricing only `input_tokens` would have shown 86% of the prompt as free, so the store, `/metrics` and the eval now price uncached input, cache reads and cache writes separately.
+- Tests: `test_the_fixed_instructions_are_sent_with_a_cache_marker` and `test_cached_tokens_are_billed_at_the_cache_price`.
+
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 cp .env.example .env                    # Anthropic key, plus a service key and a staff key for the API
-pytest                                  # 41 tests: the policy, recall, erasure and the API, no model calls
-python -m evals.run_evals               # the 26 labelled conversations (~60 s, about $0.23 with Sonnet)
+pytest                                  # 45 tests: the policy, recall, erasure, the API and cost tracking, no model calls
+python -m evals.run_evals               # the 26 labelled conversations (~60 s, about $0.08 with Sonnet)
 python -m memory_graph.seed --reset     # a fresh graph: 5 companies, 7 people, their plans and roles
 uvicorn memory_graph.api:create_app --factory --port 8010
 python -m memory_graph.client send K01 K02 K05 K06 K09 K11
@@ -184,13 +193,14 @@ python -m memory_graph.client send K12 K16 && python -m memory_graph.client eras
 python -m memory_graph.client erase 1 --as DPO-1
 ```
 
-From a live run against the API, trimmed for length (usage lines, some decisions, the billing lines of each memory):
+From a live run against the API, trimmed for length (usage lines, some decisions, the billing lines of each memory). The usage line is from a later run, after prompt caching was added:
 
 ```
 $ python -m memory_graph.client send K01 K02 K05 K06 K09 K11
 K01: processed
   memory   stored               open_issue = 'Z-report slow to load at Bugis outlet'
   memory   stored               preferred_channel = 'email'
+  claude-sonnet-5-5, 2060 ms, 3390+160 tokens, 3085 from cache
 K02: processed
   memory   stored               responsible_for = 'invoices and subscription billing'
   memory   rejected             discount = '30% loyalty discount on renewal'  (entitlement_claim)
@@ -210,7 +220,6 @@ K11: processed
   memory   held                 role = 'Head of IT and Digital'  (conflict)
   memory   stored               feature_request = 'loyalty programme with tiered points'
   end      rejected             role = 'IT Manager'  (not_endable)
-  claude-sonnet-5-5, 2139 ms, 3334+193 tokens
 
 $ python -m memory_graph.client approve 2 --as U01           # a reviewer approves the promotion
 $ python -m memory_graph.client memory C101                  # what support sees for Mei Ling now
@@ -261,7 +270,7 @@ A scan of the whole database after the erasure found no trace of the person's na
 | `GET /conversations/{id}/decisions` | staff | The audit trail for one conversation |
 | `GET /holds`, `POST /holds/{id}/approve\|reject` | staff | The review queue |
 | `GET /erasure-requests`, `POST /erasure-requests/{id}/approve\|reject` | staff | The data protection officer's queue |
-| `GET /metrics` | staff | Conversations, failures, flags, model cost and latency, facts, holds, erasures, and decisions by reason |
+| `GET /metrics` | staff | Conversations, failures, flags, model cost, latency and prompt-cache use, facts, holds, erasures, and decisions by reason |
 
 If a key is not configured, its endpoints refuse every request.
 
@@ -276,4 +285,4 @@ If a key is not configured, its endpoints refuse every request.
 
 ## Tech
 
-Python · Claude (Anthropic API: Sonnet 5.5 and Haiku 5.5, structured output with `messages.parse`) · FastAPI · SQLite · Pydantic · httpx · pytest
+Python · Claude (Anthropic API: Sonnet 5.5 and Haiku 5.5, structured output with `messages.parse`, prompt caching) · FastAPI · SQLite · Pydantic · httpx · pytest

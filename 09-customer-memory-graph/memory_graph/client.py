@@ -45,7 +45,8 @@ def brief(result: dict) -> None:
         print(f"  {d['kind']:<8} {d['action']:<20} {what}  {('(' + d['reason'] + ')') if d['reason'] else ''}")
     if "usage" in result:
         u = result["usage"]
-        print(f"  {u['model']}, {u['latency_ms']} ms, {u['input_tokens']}+{u['output_tokens']} tokens")
+        cached = f", {u['cache_read_tokens']} from cache" if u.get("cache_read_tokens") else ""
+        print(f"  {u['model']}, {u['latency_ms']} ms, {u['prompt_tokens']}+{u['output_tokens']} tokens{cached}")
 
 
 def print_memory(pack: dict) -> None:

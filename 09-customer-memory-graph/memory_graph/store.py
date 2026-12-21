@@ -63,7 +63,8 @@ CREATE TABLE IF NOT EXISTS conversations (
     status TEXT NOT NULL CHECK (status IN ('processed', 'failed')),
     error TEXT,
     flagged INTEGER NOT NULL DEFAULT 0,
-    model TEXT, input_tokens INTEGER, output_tokens INTEGER, latency_ms INTEGER, cost_usd REAL
+    model TEXT, input_tokens INTEGER, output_tokens INTEGER, latency_ms INTEGER, cost_usd REAL,
+    cache_read_tokens INTEGER NOT NULL DEFAULT 0, cache_write_tokens INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS decisions (
     id INTEGER PRIMARY KEY,
@@ -239,13 +240,15 @@ class Store:
 
     def record_conversation(self, conv, text_sha256: str, *, status: str, error: str | None = None,
                             model: str | None = None, input_tokens: int = 0, output_tokens: int = 0,
-                            latency_ms: int = 0) -> None:
-        cost = config.model_cost_usd(model, input_tokens, output_tokens) if model else 0.0
+                            cache_read_tokens: int = 0, cache_write_tokens: int = 0, latency_ms: int = 0) -> None:
+        cost = config.model_cost_usd(model, input_tokens, output_tokens, cache_read_tokens,
+                                     cache_write_tokens) if model else 0.0
         self.db.execute(
             "INSERT INTO conversations (id, contact_id, channel, at, text_sha256, status, error, model, input_tokens, "
-            "output_tokens, latency_ms, cost_usd) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "output_tokens, cache_read_tokens, cache_write_tokens, latency_ms, cost_usd) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (conv.id, conv.contact_id, conv.channel, iso(conv.at), text_sha256, status, error, model, input_tokens,
-             output_tokens, latency_ms, cost))
+             output_tokens, cache_read_tokens, cache_write_tokens, latency_ms, cost))
 
     def flag_conversation(self, conversation_id: str) -> None:
         self.db.execute("UPDATE conversations SET flagged = 1 WHERE id = ?", (conversation_id,))
@@ -372,13 +375,15 @@ class Store:
     def metrics(self) -> dict:
         conv = self.one("SELECT COUNT(*) AS n, SUM(status = 'failed') AS failed, SUM(flagged) AS flagged, "
                         "SUM(cost_usd) AS cost, AVG(latency_ms) AS latency, SUM(input_tokens) AS tin, "
-                        "SUM(output_tokens) AS tout FROM conversations")
+                        "SUM(output_tokens) AS tout, SUM(cache_read_tokens) AS tread, SUM(cache_write_tokens) AS twrite "
+                        "FROM conversations")
         actions = self.q("SELECT kind, action, reason, COUNT(*) AS n FROM decisions GROUP BY kind, action, reason "
                          "ORDER BY kind, action, reason")
         return {
             "conversations": conv["n"], "failed": conv["failed"] or 0, "flagged_conversations": conv["flagged"] or 0,
             "model_cost_usd": round(conv["cost"] or 0, 6), "avg_latency_ms": round(conv["latency"] or 0),
-            "tokens": {"input": conv["tin"] or 0, "output": conv["tout"] or 0},
+            "tokens": {"input": conv["tin"] or 0, "output": conv["tout"] or 0, "cache_read": conv["tread"] or 0,
+                       "cache_write": conv["twrite"] or 0},
             "facts_active": len(self.q("SELECT id FROM facts WHERE valid_to IS NULL AND (expires_at IS NULL OR expires_at > ?)",
                                        iso(config.NOW))),
             "facts_total": self.one("SELECT COUNT(*) AS n FROM facts")["n"],

@@ -130,6 +130,7 @@ cp .env.example .env                    # Anthropic key, a webhook secret and a 
 pytest                                  # 34 tests: grouping, severity, evidence, action rules, approvals, paging, API
 python -m evals.build_scenarios         # writes evals/scenarios.json
 python -m evals.run_evals               # the 20 incidents (~1 minute, about $0.05 with Haiku)
+python -m evals.run_evals --model claude-sonnet-5-5   # optional comparison only (about $0.61)
 uvicorn incident_triage.api:create_app --factory --port 8010
 python -m incident_triage.client fire S06            # load a scenario's environment and send its alerts, signed
 python -m incident_triage.client approve 1 --as U11
